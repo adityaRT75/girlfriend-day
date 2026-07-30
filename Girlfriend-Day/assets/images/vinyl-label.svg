@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
-  <circle cx="100" cy="100" r="100" fill="#FF8FB3"/>
-  <circle cx="100" cy="100" r="70" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.5"/>
-  <text x="100" y="90" font-family="'Playfair Display', serif" font-size="16" fill="#ffffff" text-anchor="middle">US</text>
-  <text x="100" y="115" font-family="'Playfair Display', serif" font-size="16" fill="#ffffff" text-anchor="middle">TWO</text>
-  <circle cx="100" cy="100" r="8" fill="#5C3A3E"/>
-</svg>

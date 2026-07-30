@@ -1,1 +1,0 @@
-This folder is intentionally empty. The site is built as a single-page app (index.html) with all 10 'pages' as sections switched via JavaScript with no page reloads, per the brief. Kept here to match the requested folder structure.
