@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Girlfriend's Day ❤️</title>
+<meta name="description" content="A handmade scrapbook of love, made just for you.">
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,600&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<!-- Stylesheet -->
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ LOADING SCREEN ============ -->
+<div id="loading-screen" role="status" aria-live="polite">
+  <div class="loading-heart">
+    <i class="fa-solid fa-heart"></i>
+  </div>
+  <p class="loading-text">Preparing Your Surprise...</p>
+  <div class="loading-bar-track">
+    <div class="loading-bar-fill" id="loading-bar-fill"></div>
+  </div>
+</div>
+
+<!-- ============ AMBIENT BACKGROUND LAYERS ============ -->
+<div class="spiral-bg" aria-hidden="true"></div>
+<canvas id="ambient-canvas" aria-hidden="true"></canvas>
+<canvas id="cursor-canvas" aria-hidden="true"></canvas>
+
+<!-- ============ SKIP LINK for accessibility ============ -->
+<a class="skip-link" href="#app-main">Skip to content</a>
+
+<!-- ============ MUSIC PLAYER (persistent) ============ -->
+<div class="music-player" id="music-player" aria-label="Music player">
+  <button class="music-toggle" id="music-toggle-btn" aria-label="Show or hide music player">
+    <i class="fa-solid fa-music"></i>
+  </button>
+  <div class="music-panel" id="music-panel">
+    <div class="vinyl-mini" id="vinyl-mini">
+      <img src="assets/images/vinyl-label.svg" alt="" class="vinyl-mini-label">
+    </div>
+    <div class="music-info">
+      <p class="music-title">Our Song</p>
+      <p class="music-artist" id="music-status">Tap play to begin</p>
+      <div class="music-progress-track" id="music-progress-track">
+        <div class="music-progress-fill" id="music-progress-fill"></div>
+      </div>
+    </div>
+    <div class="music-controls">
+      <button id="music-play-btn" aria-label="Play or pause music">
+        <i class="fa-solid fa-play" id="music-play-icon"></i>
+      </button>
+      <div class="volume-wrap">
+        <i class="fa-solid fa-volume-low"></i>
+        <input type="range" id="volume-slider" min="0" max="100" value="60" aria-label="Volume">
+      </div>
+    </div>
+  </div>
+  <audio id="bg-audio" loop preload="none">
+    <source src="assets/music/love.mp3" type="audio/mpeg">
+  </audio>
+</div>
+
+<!-- ============ MAIN APP ============ -->
+<main id="app-main">
+
+  <!-- LANDING -->
+  <section class="page active" id="page-landing" data-page="landing">
+    <div class="floating-decor" aria-hidden="true">
+      <img src="assets/images/teddy.svg" alt="" class="deco teddy-deco">
+      <img src="assets/images/flowers.svg" alt="" class="deco flowers-deco">
+    </div>
+    <div class="landing-content">
+      <p class="eyebrow">a scrapbook, handmade for</p>
+      <h1 class="landing-title">Happy Girlfriend's Day <span class="heart-pop">❤️</span></h1>
+      <p class="landing-sub">every page is a little piece of us.</p>
+      <button class="btn-primary btn-open" id="open-surprise-btn">
+        Open My Surprise <i class="fa-solid fa-heart"></i>
+      </button>
+    </div>
+  </section>
+
+  <!-- PAGE 1: GIFT DELIVERY -->
+  <section class="page" id="page-1" data-page="1">
+    <p class="page-eyebrow">page one</p>
+    <h2 class="page-title">Special Delivery</h2>
+    <p class="page-subtitle">just for you ❤️</p>
+    <div class="gift-scene">
+      <img src="assets/images/teddy.svg" alt="a soft teddy bear, sent with love" class="gift-item gift-teddy bounce-anim">
+      <img src="assets/images/flowers.svg" alt="a small bouquet of flowers" class="gift-item gift-flowers bounce-anim delay-1">
+      <img src="assets/images/chocolate.svg" alt="a box of chocolates" class="gift-item gift-chocolate bounce-anim delay-2">
+    </div>
+    <p class="handwritten-note">no occasion needed — just wanted you to smile today.</p>
+  </section>
+
+  <!-- PAGE 2: LOVE LETTER -->
+  <section class="page" id="page-2" data-page="2">
+    <p class="page-eyebrow">page two</p>
+    <h2 class="page-title">A Letter, For You</h2>
+    <div class="letter-scene">
+      <div class="letter-photo">
+        <div class="polaroid polaroid-tilt-left">
+          <img src="assets/images/photo1.jpg" alt="a favorite photo of us">
+          <p class="polaroid-caption">us, always</p>
+        </div>
+      </div>
+      <div class="letter-paper">
+        <p class="letter-typed" id="letter-typed-text" aria-live="polite"></p>
+        <span class="letter-cursor" id="letter-cursor">|</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 3: MEMORY ALBUM -->
+  <section class="page" id="page-3" data-page="3">
+    <p class="page-eyebrow">page three</p>
+    <h2 class="page-title">Memory Album</h2>
+    <div class="album-scene">
+      <div class="vinyl-record" id="album-vinyl">
+        <img src="assets/images/vinyl-label.svg" alt="record label reading US TWO" class="vinyl-record-label">
+      </div>
+      <div class="polaroid-ring" id="polaroid-ring">
+        <!-- 8 polaroids injected via JS for precise circular placement, but included here for no-js baseline -->
+      </div>
+    </div>
+    <p class="album-caption">you're my always &amp; forever</p>
+  </section>
+
+  <!-- PAGE 4: LOVE COUNTER -->
+  <section class="page" id="page-4" data-page="4">
+    <p class="page-eyebrow">page four</p>
+    <h2 class="page-title">Reasons Why I Love You</h2>
+    <p class="page-subtitle">tap a card to flip it</p>
+    <div class="reasons-grid">
+      <button class="flip-card" data-reason="1">
+        <div class="flip-card-inner">
+          <div class="flip-card-front"><span class="reason-num">01</span><span>Your Smile</span></div>
+          <div class="flip-card-back">it makes even bad days feel okay.</div>
+        </div>
+      </button>
+      <button class="flip-card" data-reason="2">
+        <div class="flip-card-inner">
+          <div class="flip-card-front"><span class="reason-num">02</span><span>Your Kindness</span></div>
+          <div class="flip-card-back">you make everyone around you feel safe.</div>
+        </div>
+      </button>
+      <button class="flip-card" data-reason="3">
+        <div class="flip-card-inner">
+          <div class="flip-card-front"><span class="reason-num">03</span><span>Your Support</span></div>
+          <div class="flip-card-back">you believe in me even when I don't.</div>
+        </div>
+      </button>
+      <button class="flip-card" data-reason="4">
+        <div class="flip-card-inner">
+          <div class="flip-card-front"><span class="reason-num">04</span><span>Your Laugh</span></div>
+          <div class="flip-card-back">it's my favorite sound in the world.</div>
+        </div>
+      </button>
+      <button class="flip-card" data-reason="5">
+        <div class="flip-card-inner">
+          <div class="flip-card-front"><span class="reason-num">05</span><span>Your Eyes</span></div>
+          <div class="flip-card-back">I could get lost in them forever.</div>
+        </div>
+      </button>
+      <button class="flip-card" data-reason="6">
+        <div class="flip-card-inner">
+          <div class="flip-card-front"><span class="reason-num">06</span><span>Everything About You</span></div>
+          <div class="flip-card-back">simply put — all of you, always.</div>
+        </div>
+      </button>
+    </div>
+  </section>
+
+  <!-- PAGE 5: UNO CARD -->
+  <section class="page" id="page-5" data-page="5">
+    <p class="page-eyebrow">page five</p>
+    <h2 class="page-title">One Last Card</h2>
+    <div class="uno-scene">
+      <button class="uno-card" id="uno-card" aria-label="Flip the card">
+        <div class="uno-card-inner">
+          <div class="uno-card-front">
+            <span class="uno-corner uno-corner-tl">❤</span>
+            <span class="uno-ellipse"><i class="fa-solid fa-question"></i></span>
+            <span class="uno-corner uno-corner-br">❤</span>
+          </div>
+          <div class="uno-card-back">
+            <span class="uno-corner uno-corner-tl">❤</span>
+            <span class="uno-ellipse uno-text">Love You More ❤️</span>
+            <span class="uno-corner uno-corner-br">❤</span>
+            <div class="uno-sparkles" id="uno-sparkles"></div>
+          </div>
+        </div>
+      </button>
+    </div>
+    <p class="handwritten-note">go on, flip it.</p>
+  </section>
+
+  <!-- PAGE 6: COUPON BOOK -->
+  <section class="page" id="page-6" data-page="6">
+    <p class="page-eyebrow">page six</p>
+    <h2 class="page-title">Coupon Book</h2>
+    <p class="page-subtitle">redeemable anytime, no expiry — tear one off</p>
+    <div class="coupon-book" id="coupon-book">
+      <div class="coupon" data-coupon="1"><i class="fa-solid fa-heart-circle-plus"></i><span>Unlimited Hugs</span></div>
+      <div class="coupon" data-coupon="2"><i class="fa-solid fa-kiss-wink-heart"></i><span>Unlimited Kisses</span></div>
+      <div class="coupon" data-coupon="3"><i class="fa-solid fa-film"></i><span>Movie Night</span></div>
+      <div class="coupon" data-coupon="4"><i class="fa-solid fa-ice-cream"></i><span>Ice Cream Date</span></div>
+      <div class="coupon" data-coupon="5"><i class="fa-solid fa-car"></i><span>Long Drive</span></div>
+      <div class="coupon" data-coupon="6"><i class="fa-solid fa-bag-shopping"></i><span>Shopping Date</span></div>
+    </div>
+  </section>
+
+  <!-- PAGE 7: MEMORY TIMELINE -->
+  <section class="page" id="page-7" data-page="7">
+    <p class="page-eyebrow">page seven</p>
+    <h2 class="page-title">Our Timeline</h2>
+    <div class="timeline" id="timeline">
+      <div class="timeline-item">
+        <div class="timeline-photo"><img src="assets/images/photo2.jpg" alt="the day we met"></div>
+        <div class="timeline-content">
+          <p class="timeline-date">the beginning</p>
+          <p class="timeline-caption">the day our story started.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-photo"><img src="assets/images/photo3.jpg" alt="our first date"></div>
+        <div class="timeline-content">
+          <p class="timeline-date">first date</p>
+          <p class="timeline-caption">nervous laughs and long conversation.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-photo"><img src="assets/images/photo4.jpg" alt="a trip we took together"></div>
+        <div class="timeline-content">
+          <p class="timeline-date">our first trip</p>
+          <p class="timeline-caption">new places felt like home with you.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-photo"><img src="assets/images/photo5.jpg" alt="today"></div>
+        <div class="timeline-content">
+          <p class="timeline-date">today</p>
+          <p class="timeline-caption">still choosing you, every single day.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 8: MESSAGE JAR -->
+  <section class="page" id="page-8" data-page="8">
+    <p class="page-eyebrow">page eight</p>
+    <h2 class="page-title">Message Jar</h2>
+    <p class="page-subtitle">tap the jar for a little note</p>
+    <div class="jar-scene">
+      <button class="jar" id="jar-btn" aria-label="Tap the jar for a random love note">
+        <div class="jar-lid"></div>
+        <div class="jar-body">
+          <span class="jar-note-mini">✉</span>
+          <span class="jar-note-mini">✉</span>
+          <span class="jar-note-mini">✉</span>
+        </div>
+      </button>
+      <div class="jar-note-card" id="jar-note-card">
+        <p id="jar-note-text">tap the jar to open a note ❤️</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 9: SCRATCH CARD -->
+  <section class="page" id="page-9" data-page="9">
+    <p class="page-eyebrow">page nine</p>
+    <h2 class="page-title">Scratch &amp; Reveal</h2>
+    <p class="page-subtitle">use your finger or mouse to scratch the card</p>
+    <div class="scratch-wrap">
+      <div class="scratch-reveal">I Love You ❤️</div>
+      <canvas id="scratch-canvas" width="360" height="220" aria-label="Scratch card, reveals a message underneath"></canvas>
+    </div>
+    <button class="btn-secondary" id="scratch-reset-btn">Reset Card</button>
+  </section>
+
+  <!-- PAGE 10: FINAL SURPRISE -->
+  <section class="page" id="page-10" data-page="10">
+    <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+    <p class="page-eyebrow">the last page</p>
+    <h2 class="page-title final-title">You Mean The World To Me ❤️</h2>
+    <p class="page-subtitle">thank you for every page of this story, and every one still unwritten.</p>
+    <button class="btn-primary" id="replay-btn">
+      <i class="fa-solid fa-rotate-right"></i> Replay Surprise
+    </button>
+  </section>
+
+</main>
+
+<!-- ============ NAVIGATION ============ -->
+<nav class="site-nav" id="site-nav" aria-label="Page navigation">
+  <button class="nav-btn nav-prev" id="prev-btn" aria-label="Previous page">
+    <i class="fa-solid fa-chevron-left"></i><span>Prev</span>
+  </button>
+  <div class="nav-dots" id="nav-dots" aria-hidden="true"></div>
+  <button class="nav-btn nav-next" id="next-btn" aria-label="Next page">
+    <span>Next</span><i class="fa-solid fa-chevron-right"></i>
+  </button>
+</nav>
+
+<!-- ============ EASTER EGG OVERLAY ============ -->
+<div class="easter-egg-overlay" id="easter-egg-overlay">
+  <canvas id="egg-confetti-canvas"></canvas>
+  <p class="egg-text">❤️ Forever &amp; Always ❤️</p>
+  <p class="egg-hint">you found the secret. type it anywhere: <strong>I LOVE YOU</strong></p>
+</div>
+
+<!-- GSAP -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
